@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>PVR Gift Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== GLOBAL ===== */
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #2b0000, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* ===== CINEMA LIGHT EFFECT ===== */
+.light {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(255,0,0,0.25), transparent 70%);
+  animation: glow 6s infinite alternate;
+}
+
+@keyframes glow {
+  from { transform: scale(1); opacity: 0.6; }
+  to { transform: scale(1.3); opacity: 0.9; }
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  width: 90%;
+  max-width: 380px;
+  background: rgba(20, 0, 0, 0.75);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 20px 50px rgba(255,0,0,0.25);
+  text-align: center;
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  color: #ffd700;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #e50914, #b00000);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(229,9,20,0.6);
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* ===== GIFT CARD ===== */
+.gift-card {
+  display: none;
+}
+
+/* ===== MOVIE TICKET CARD ===== */
+.card {
+  margin-top: 15px;
+  padding: 22px;
+  border-radius: 16px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 10px,
+    #f9f9f9 10px,
+    #f9f9f9 20px
+  );
+  color: #111;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  position: relative;
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #000;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.card::before { left: -10px; }
+.card::after { right: -10px; }
+
+/* ===== USER FRIENDLY CODE BLOCK ===== */
+.code-block {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.code-block label {
+  font-size: 13px;
+  color: #555;
+}
+
+.code-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 6px;
+  border-left: 4px solid #e50914;
+}
+
+.code-row span {
+  font-size: 17px;
+  font-weight: 600;
+  color: #b00000;
+  letter-spacing: 1px;
+}
+
+.code-row button {
+  padding: 6px 14px;
+  font-size: 13px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e50914, #b00000);
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.hint {
+  font-size: 12px;
+  color: #333;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.success {
+  display: none;
+  font-size: 13px;
+  color: #2e7d32;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="light"></div>
+
+<!-- NAME INPUT -->
+<div class="container" id="formBox">
+  <h2>PVR Presents 🍿</h2>
+  <p>Enter your name to unlock your movie reward</p>
+  <input type="text" id="username" placeholder="Your Name">
+  <button onclick="showGift()">Unlock Gift</button>
+</div>
+
+<!-- GIFT CARD -->
+<div class="container gift-card" id="giftBox">
+  <h2>🎬 Enjoy the Show, <span id="name"></span>!</h2>
+  <p style="font-size:14px;color:#ddd;">
+    Your exclusive PVR gift details
+  </p>
+
+  <div class="card">
+
+    <div class="code-block">
+      <label>🎁 Gift Card PIN</label>
+      <div class="code-row">
+        <span id="pin">1234-5678</span>
+        <button onclick="copyText('pin')">Copy</button>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <label>🎟 Coupon Code</label>
+      <div class="code-row">
+        <span id="coupon">PVR-2025</span>
+        <button onclick="copyText('coupon')">Copy</button>
+      </div>
+    </div>
+
+    <p class="hint">
+      🍿 Redeem on PVR App, Website, or Box Office
+    </p>
+  </div>
+
+  <div class="success" id="successMsg">
+    ✅ Copied to clipboard!
+  </div>
+</div>
+<audio id="sound">
+  <source src="https://assets.mixkit.co/active_storage/sfx/2435/2435-preview.mp3">
+</audio>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const savedName = localStorage.getItem("gift_name");
+  const giftShown = localStorage.getItem("gift_shown");
+
+  if (savedName && giftShown === "true") {
+    document.getElementById("name").innerText = savedName;
+    document.getElementById("formBox").style.display = "none";
+    document.getElementById("giftBox").style.display = "block";
+  }
+});
+
+function showGift() {
+  const name = document.getElementById("username").value.trim();
+  if (!name) {
+    alert("Please enter your name");
+    return;
+  }
+
+  localStorage.setItem("gift_name", name);
+  localStorage.setItem("gift_shown", "true");
+
+  document.getElementById("name").innerText = name;
+  document.getElementById("formBox").style.display = "none";
+  document.getElementById("giftBox").style.display = "block";
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const msg = document.getElementById("successMsg");
+    msg.style.display = "block";
+    setTimeout(() => msg.style.display = "none", 1500);
+  });
+}
+</script>
+
+</body>
+</html>
